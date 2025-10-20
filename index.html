@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>STEM Land & Waste Management Quiz (40 Qs)</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;background:#eef3f6;margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh}
+  .container{background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.08);width:88%;max-width:900px;padding:24px}
+  h1{text-align:center;margin:0 0 12px;font-size:20px}
+  .question{font-weight:700;margin:18px 0}
+  .options{margin:8px 0}
+  .option{margin:8px 0}
+  button{background:#1f6feb;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-size:15px}
+  button:disabled{opacity:0.6;cursor:not-allowed}
+  .controls{display:flex;gap:10px;justify-content:center;margin-top:14px}
+  .result{margin-top:18px;background:#f7fafc;padding:12px;border-radius:8px}
+  .feedback{margin-top:8px}
+  .small{font-size:13px;color:#555}
+  label{cursor:pointer}
+  .correct{color:green}
+  .wrong{color:red}
+  ul{margin:6px 0 12px 18px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🌿 STEM Quiz: Land & Waste Management / Manajemen Lahan & Limbah (40 Questions)</h1>
+<div id="quizArea"></div>
+<div class="controls">
+  <button id="prevBtn" disabled>&larr; Previous</button>
+  <button id="nextBtn">Next &rarr;</button>
+  <button id="submitBtn" class="hidden">Submit</button>
+  <button id="restartBtn" class="hidden">Restart</button>
+</div>
+<div id="result" class="result" style="display:none"></div>
+</div>
+
+<script>
+const quizData = [
+  {"q":"1. Which integrated approaches help restore degraded landscapes at watershed scale? / Pendekatan terintegrasi mana yang membantu memulihkan lanskap terdegradasi pada skala daerah aliran sungai?","options":["A. Reforestation with native species / Reforestasi dengan spesies asli","B. Monoculture plantation expansion / Perluasan kebun monokultur","C. Constructed wetlands for runoff treatment / Lahan basah buatan untuk pengolahan limpasan","D. Channel straightening to speed drainage / Meluruskan saluran untuk mempercepat drainase"],"correct":[0,2]},
+  {"q":"2. Which soil properties primarily control contaminant transport to groundwater? / Sifat tanah mana yang terutama mengendalikan transportasi kontaminan ke air tanah?","options":["A. Hydraulic conductivity / Konduktivitas hidraulik","B. Cation exchange capacity (CEC) / Kapasitas tukar kation (CEC)","C. Soil color / Warna tanah","D. Bulk density / Kepadatan massa"],"correct":[0,1,3]},
+  {"q":"3. For a landfill methane capture system, which design elements are critical? / Untuk sistem penangkapan metana TPA, elemen desain mana yang kritis?","options":["A. Gas collection wells and piping / Sumur pengumpul gas dan pipa","B. Impermeable cap liner / Lapisan penutup kedap air","C. Passive leachate vents / Ventilasi lindi pasif","D. High-permeability daily cover / Penutup harian berpermeabilitas tinggi"],"correct":[0,1]},
+  {"q":"4. Which remote sensing indices are useful for monitoring land degradation? / Indeks penginderaan jauh mana yang berguna untuk memantau degradasi lahan?","options":["A. NDVI (Normalized Difference Vegetation Index) / NDVI","B. NDBI (Built-up Index) / NDBI","C. SAVI (Soil Adjusted Vegetation Index) / SAVI","D. EVI (Enhanced Vegetation Index) / EVI"],"correct":[0,2,3]},
+  {"q":"5. Which life-cycle stages of a plastic bottle contribute most to greenhouse gas emissions? / Tahap siklus hidup botol plastik mana yang paling berkontribusi terhadap emisi gas rumah kaca?","options":["A. Raw material extraction (petrochemical feedstock) / Ekstraksi bahan baku","B. Manufacturing and molding / Pembuatan dan pencetakan","C. Use phase (consumer use) / Fase penggunaan","D. End-of-life incineration / End-of-life pembakaran"],"correct":[0,1,3]},
+  {"q":"6. Which measures improve compost maturity and reduce phytotoxicity? / Langkah mana yang meningkatkan kematangan kompos dan mengurangi fitotoksisitas?","options":["A. Maintaining C:N ratio around 25-30:1 / Menjaga rasio C:N sekitar 25-30:1","B. Aeration turning to supply oxygen / Pembalikan aerasi untuk suplai oksigen","C. Adding fresh high-nitrogen waste constantly / Menambahkan limbah nitrogen tinggi terus-menerus","D. Monitoring temperature for thermophilic phase / Memantau suhu untuk fase termofil"],"correct":[0,1,3]},
+  {"q":"7. Which engineering controls reduce landfill leachate generation? / Kontrol rekayasa mana yang mengurangi pembentukan lindi di TPA?","options":["A. Installing geomembrane liners / Memasang geomembran liner","B. Using daily cover and grading / Menggunakan penutup harian dan pemeringkatan","C. Constructing leachate recirculation systems to increase moisture / Membangun sistem sirkulasi lindi untuk meningkatkan kelembapan","D. Installing surface runoff collection / Memasang koleksi limpasan permukaan"],"correct":[0,1,3]},
+  {"q":"8. Which policy instruments most effectively reduce single-use plastic consumption? / Instrumen kebijakan mana yang paling efektif mengurangi konsumsi plastik sekali pakai?","options":["A. Municipal bans on specific items / Larangan kota terhadap item tertentu","B. Volume-based waste fees (pay-as-you-throw) / Biaya limbah berdasarkan volume","C. Subsidies to plastic producers / Subsidi untuk produsen plastik","D. Public procurement preferences for reusable products / Preferensi pengadaan publik untuk produk yang dapat digunakan ulang"],"correct":[0,1,3]},
+  {"q":"9. Which indicators would you include in a sustainable land management monitoring framework? / Indikator mana yang akan Anda masukkan dalam kerangka pemantauan pengelolaan lahan berkelanjutan?","options":["A. Soil organic carbon stocks / Stok karbon organik tanah","B. Crop yield stability / Stabilitas hasil panen","C. Local employment in mining / Ketenagakerjaan lokal di pertambangan","D. Water infiltration rate / Laju infiltrasi air"],"correct":[0,1,3]},
+  {"q":"10. Which waste treatment processes are biological? / Proses pengolahan limbah mana yang bersifat biologis?","options":["A. Anaerobic digestion / Pencernaan anaerobik","B. Aerobic composting / Pengomposan aerobik","C. Thermal gasification / Gasifikasi termal","D. Biofiltration / Biofiltrasi"],"correct":[0,1,3]},
+  {"q":"11. In assessing landfill gas to energy feasibility, which factors matter most? / Dalam menilai kelayakan gas TPA untuk energi, faktor mana yang paling penting?","options":["A. Methane generation rate / Laju pembangkitan metana","B. Gas collection efficiency / Efisiensi pengumpulan gas","C. Proximity to grid or heat users / Kedekatan ke jaringan atau pengguna panas","D. Local average temperature only / Hanya suhu rata-rata setempat"],"correct":[0,1,2]},
+  {"q":"12. Which contaminants are priority concerns in agricultural runoff? / Kontaminan mana yang menjadi perhatian prioritas pada limpasan pertanian?","options":["A. Nitrates and nitrites / Nitrat dan nitrit","B. Phosphates / Fosfat","C. Microplastics / Mikroplastik","D. Veterinary antibiotics / Antibiotik veteriner"],"correct":[0,1,3]},
+  {"q":"13. Which urban design measures mitigate urban heat island and reduce waste-related emissions? / Langkah desain perkotaan mana yang mengurangi pulau panas dan emisi terkait limbah?","options":["A. Increasing street-level albedo / Meningkatkan albedo permukaan jalan","B. Expanding impermeable parking lots / Memperluas parkir kedap air","C. Creating green roofs and walls / Membuat atap dan dinding hijau","D. Centralized food waste anaerobic digesters / Pencerna anaerobik limbah makanan terpusat"],"correct":[0,2,3]},
+  {"q":"14. Which monitoring techniques detect early signs of landfill liner failure? / Teknik pemantauan mana yang mendeteksi tanda awal kegagalan liner TPA?","options":["A. Leachate chemistry trend analysis / Analisis tren kimia lindi","B. Geophysical surveys (GPR) / Survei geofisika (GPR)","C. Visual surface inspections only / Hanya inspeksi visual permukaan","D. Groundwater quality monitoring wells / Sumur pemantau kualitas air tanah"],"correct":[0,1,3]},
+  {"q":"15. Which approaches reduce landfill methane in climate-smart waste management? / Pendekatan mana yang mengurangi metana TPA dalam pengelolaan limbah ramah iklim?","options":["A. Maximizing aerobic treatment of organics / Memaksimalkan pengolahan aerobik organik","B. Immediate sealing of fresh waste to prevent decomposition / Menutup sampah segar segera","C. Collecting and flaring captured gas only / Mengumpulkan dan membakar gas yang tertangkap saja","D. Promoting source separation & anaerobic digestion with capture / Mendorong pemisahan sumber & pencernaan anaerobik dengan penangkapan"],"correct":[0,1,3]},
+  {"q":"16. Which practices lower the risk of soil contamination by heavy metals? / Praktik mana yang menurunkan risiko kontaminasi tanah oleh logam berat?","options":["A. Phytoremediation using hyperaccumulator plants / Fitoremediasi dengan tanaman hiperakumulator","B. Adding alkaline amendments to immobilize metals / Menambahkan amandemen basa untuk mengimmobilisasi logam","C. Spreading contaminated soil without treatment / Menyebarkan tanah tercemar tanpa perawatan","D. Removing topsoil and replacing with clean fill / Mengangkat lapisan atas tanah dan menggantinya"],"correct":[0,1,3]},
+  {"q":"17. Which indicators best estimate landfill remaining capacity? / Indikator mana yang terbaik untuk memperkirakan kapasitas sisa TPA?","options":["A. Current volumetric fill rate / Laju pengisian volumetrik saat ini","B. Compaction factor applied in place / Faktor pemadatan yang diterapkan di lapangan","C. Surface vegetation cover percentage / Persentase tutupan vegetasi permukaan","D. Future waste generation projections / Proyeksi produksi limbah masa depan"],"correct":[0,1,3]},
+  {"q":"18. In sustainable land reclamation of coastal areas, which actions are appropriate? / Dalam reklamasi lahan pesisir berkelanjutan, tindakan mana yang tepat?","options":["A. Using engineered seawalls only / Hanya menggunakan tembok laut rekayasa","B. Restoring mangroves and tidal flats / Memulihkan mangrove dan dataran pasang surut","C. Hydraulic filling without sediment quality checks / Pengurukan hidrolik tanpa cek kualitas sedimen","D. Designing for natural sediment dynamics / Mendesain untuk dinamika sedimen alami"],"correct":[1,3]},
+  {"q":"19. Which waste characterization metrics are essential for planning recycling infrastructure? / Metrik karakterisasi limbah mana yang penting untuk perencanaan infrastruktur daur ulang?","options":["A. Composition by weight (paper/plastic/organic) / Komposisi berdasarkan berat","B. Contamination rate of recyclables / Tingkat kontaminasi barang daur ulang","C. Seasonal variability in waste streams / Variabilitas musiman aliran limbah","D. Number of landfill workers employed / Jumlah pekerja TPA yang dipekerjakan"],"correct":[0,1,2]},
+  {"q":"20. Which best practices minimize leachate toxicity before discharge? / Praktik terbaik mana yang meminimalkan toksisitas lindi sebelum dibuang?","options":["A. Pre-treatment with constructed wetlands / Pre-perlakuan dengan lahan basah buatan","B. Advanced oxidation processes / Proses oksidasi lanjutan","C. Direct discharge without treatment / Pembuangan langsung tanpa perawatan","D. On-site treatment and recycling of leachate / Pengolahan dan daur ulang lindi di lokasi"],"correct":[0,1,3]},
+  {"q":"21. Which remote or in-situ methods best map subsurface contamination plumes? / Metode jarak jauh atau in-situ mana yang terbaik untuk memetakan aliran kontaminasi bawah permukaan?","options":["A. Groundwater sampling network / Jaringan pengambilan sampel air tanah","B. Electrical resistivity tomography (ERT) / Tomografi resistivitas listrik","C. Aerial photography only / Fotografi udara saja","D. Soil gas surveys / Survei gas tanah"],"correct":[0,1,3]},
+  {"q":"22. Which techniques reduce food waste at the supply chain level? / Teknik mana yang mengurangi limbah makanan pada tingkat rantai pasokan?","options":["A. Cold chain logistics improvements / Peningkatan logistik rantai dingin","B. Dynamic pricing for near-expiry items / Harga dinamis untuk barang mendekati kadaluarsa","C. Increasing cosmetic standards for produce / Meningkatkan standar kosmetik untuk produk","D. On-farm storage and processing / Penyimpanan dan pengolahan di petani"],"correct":[0,1,3]},
+  {"q":"23. Which actions align with 'design for disassembly' in circular product design? / Tindakan mana yang sejalan dengan 'desain untuk pembongkaran' dalam desain produk sirkular?","options":["A. Using snap-fit connections instead of permanent adhesives / Menggunakan sambungan snap-fit bukan perekat permanen","B. Molding components into one single piece / Mencetak komponen menjadi satu bagian tunggal","C. Standardizing fasteners for easy separation / Menstandarisasi pengikat untuk pemisahan mudah","D. Coating components with non-recyclable composites / Melapisi komponen dengan komposit non-daur ulang"],"correct":[0,2]},
+  {"q":"24. Which biochemical indicators indicate compost stability? / Indikator biokimia mana yang menunjukkan stabilitas kompos?","options":["A. Respiration rate (CO2 evolution) / Laju respirasi (evolusi CO2)","B. C:N ratio remaining / Rasio C:N yang tersisa","C. Germination index / Indeks perkecambahan","D. Heavy metal concentration increase / Peningkatan konsentrasi logam berat"],"correct":[0,1,2]},
+  {"q":"25. Which strategies are effective for remediating petroleum-contaminated soils? / Strategi mana yang efektif untuk remediasi tanah yang terkontaminasi bahan bakar?","options":["A. Biostimulation with nutrients and aeration / Biostimulasi dengan nutrisi dan aerasi","B. Thermal desorption / Desorpsi termal","C. Planting non-hyperaccumulators only / Menanam hanya tanaman non-hiperakumulator","D. Soil washing with surfactants / Pencucian tanah dengan surfaktan"],"correct":[0,1,3]},
+  {"q":"26. Which metrics evaluate the environmental performance of a waste-to-energy plant? / Metrik mana yang menilai kinerja lingkungan pabrik waste-to-energy?","options":["A. Net greenhouse gas balance / Neraca gas rumah kaca bersih","B. Energy recovery efficiency / Efisiensi pemulihan energi","C. Fly ash heavy metal leachability / Kelarutan logam berat abu terbang","D. Proportion of recycled paper used in packaging / Proporsi kertas daur ulang yang digunakan dalam kemasan"],"correct":[0,1,2]},
+  {"q":"27. Which governance features strengthen municipal waste management? / Fitur tata kelola mana yang memperkuat pengelolaan limbah kota?","options":["A. Clear regulatory framework and enforcement / Kerangka regulasi dan penegakan yang jelas","B. Transparent cost-recovery mechanisms / Mekanisme pemulihan biaya yang transparan","C. Fragmented responsibilities with overlapping mandates / Tanggung jawab terfragmentasi","D. Community engagement and education programs / Program keterlibatan dan edukasi masyarakat"],"correct":[0,1,3]},
+  {"q":"28. Which soil amendments can help reclaim saline soils? / Amandemen tanah mana yang dapat membantu reklamasi tanah salin?","options":["A. Gypsum application to displace sodium / Aplikasi gipsum untuk menggantikan natrium","B. Addition of seawater to leach salts / Penambahan air laut untuk melarutkan garam","C. Organic matter to improve structure / Bahan organik untuk memperbaiki struktur","D. Installing subsurface drainage / Memasang drainase bawah permukaan"],"correct":[0,2,3]},
+  {"q":"29. Which monitoring frequency is appropriate for landfill gas wells after closure? / Frekuensi pemantauan mana yang tepat untuk sumur gas TPA setelah penutupan?","options":["A. Continuous monitoring with telemetry / Pemantauan kontinu dengan telemetri","B. Annual spot checks only / Pemeriksaan tahunan saja","C. Monthly or quarterly sampling depending on risk / Pengambilan sampel bulanan atau triwulanan tergantung risiko","D. No monitoring needed after initial closure / Tidak perlu pemantauan setelah penutupan awal"],"correct":[0,2]},
+  {"q":"30. Which actions reduce greenhouse gas emissions from wastewater treatment? / Tindakan mana yang mengurangi emisi gas rumah kaca dari pengolahan air limbah?","options":["A. Implementing energy-efficient aeration controls / Menerapkan kontrol aerasi hemat energi","B. Promoting anaerobic treatment with biogas capture / Mempromosikan pengolahan anaerobik dengan penangkapan biogas","C. Discharging untreated sludge to rivers / Membuang lumpur tanpa diolah ke sungai","D. Co-digestion of organic waste to increase biogas yield / Ko-digest limbah organik untuk meningkatkan hasil biogas"],"correct":[0,1,3]},
+  {"q":"31. Which data are necessary to perform a waste composition study that informs policy? / Data mana yang diperlukan untuk melakukan studi komposisi limbah yang menginformasikan kebijakan?","options":["A. Weight and volume by material category / Berat dan volume per kategori material","B. Source separation rates / Tingkat pemisahan sumber","C. Consumer income levels only / Hanya tingkat pendapatan konsumen","D. Temporal variation across seasons / Variasi temporal antar musim"],"correct":[0,1,3]},
+  {"q":"32. Which techniques are appropriate for in-situ stabilization of contaminated sediments? / Teknik mana yang tepat untuk stabilisasi in-situ sedimen yang terkontaminasi?","options":["A. Capping with clean material / Penutupan dengan material bersih","B. Solidification/Solidification (S/S) amendments / Amandemen solidifikasi (S/S)","C. Dredging without containment / Pendalaman tanpa penahanan","D. Monitored natural recovery / Pemulihan alami yang dipantau"],"correct":[0,1,3]},
+  {"q":"33. Which stakeholders are essential for a successful community composting program? / Pemangku kepentingan mana yang penting untuk program komposting komunitas yang sukses?","options":["A. Local residents and households / Penduduk dan rumah tangga setempat","B. Municipal waste collection services / Layanan pengumpulan limbah kota","C. International tourists only / Hanya turis internasional","D. NGOs and technical trainers / LSM dan pelatih teknis"],"correct":[0,1,3]},
+  {"q":"34. Which biochemical processes in anaerobic digestion produce methane? / Proses biokimia mana dalam pencernaan anaerobik yang menghasilkan metana?","options":["A. Hydrolysis and acidogenesis / Hidrolisis dan asidogenez","B. Acetogenesis / Asetogenesis","C. Methanogenesis / Metanogenesis","D. Nitrification / Nitrifikasi"],"correct":[0,1,2]},
+  {"q":"35. Which policy levers incentivize private investment in recycling infrastructure? / Tuas kebijakan mana yang mendorong investasi swasta dalam infrastruktur daur ulang?","options":["A. Feed-in tariffs for recyclables / Tarif feed-in untuk bahan daur ulang","B. Public-private partnership models / Model kemitraan publik-swasta","C. Extended Producer Responsibility (EPR) schemes / Skema Tanggung Jawab Produsen yang Diperluas","D. Banning all recycled content in products / Larangan semua kandungan daur ulang dalam produk"],"correct":[1,2]},
+  {"q":"36. Which field methods estimate soil organic carbon change over time? / Metode lapangan mana yang memperkirakan perubahan karbon organik tanah dari waktu ke waktu?","options":["A. Repeated soil sampling and lab analysis / Sampling tanah berulang dan analisis lab","B. Remote sensing proxies only / Hanya proksi penginderaan jauh","C. Paired-plot experiments / Eksperimen plot berpasangan","D. Farmer surveys without measurements / Survei petani tanpa pengukuran"],"correct":[0,2]},
+  {"q":"37. Which characteristics make an area suitable for a sanitary landfill siting? / Karakteristik mana yang membuat area cocok untuk penentuan lokasi TPA sanitasi?","options":["A. Low groundwater table or deep aquifer / Tabel air tanah rendah atau akuifer dalam","B. Proximity to protected habitats / Kedekatan ke habitat terlindungi","C. Stable geology with low seismicity / Geologi stabil dengan seismisitas rendah","D. Close to dense residential areas / Dekat area pemukiman padat"],"correct":[0,2]},
+  {"q":"38. Which technologies help segregate mixed recyclables automatically? / Teknologi mana yang membantu memisahkan barang daur ulang campuran secara otomatis?","options":["A. Near-infrared (NIR) sorting / Penyortiran NIR","B. Manual hand-picking only / Hanya pemilihan manual","C. Eddy current separators for metals / Pemisah arus Eddy untuk logam","D. Optical recognition and AI vision systems / Pengakuan optik dan sistem visi AI"],"correct":[0,2,3]},
+  {"q":"39. Which combined strategies reduce both solid waste volume and nutrient pollution? / Strategi gabungan mana yang mengurangi volume limbah padat dan polusi nutrien secara bersamaan?","options":["A. Source separation with organics recovery / Pemisahan sumber dengan pemulihan organik","B. Incineration without energy capture / Insinerasi tanpa penangkapan energi","C. Anaerobic digestion producing biofertilizer / Pencernaan anaerobik menghasilkan biofertilizer","D. Open burning of yard waste / Pembakaran terbuka limbah halaman"],"correct":[0,2]},
+  {"q":"40. Which economic metrics determine cost-effectiveness of waste management options? / Metrik ekonomi mana yang menentukan efektivitas biaya opsi pengelolaan limbah?","options":["A. Levelized cost per tonne managed / Biaya terlevel per ton yang dikelola","B. Externality valuation (health, environment) / Valuasi eksternalitas (kesehatan, lingkungan)","C. Payback period for capital investments / Periode pengembalian investasi modal","D. Number of landfill trucks only / Hanya jumlah truk TPA"],"correct":[0,1,2]}
+];
+
+let order = [...Array(quizData.length).keys()];
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+shuffle(order);
+let current = 0;
+let selections = Array(quizData.length).fill(null);
+
+function renderQuestion(){
+  const idx = order[current];
+  const item = quizData[idx];
+  const area = document.getElementById('quizArea');
+  area.innerHTML = '';
+  const qDiv = document.createElement('div');
+  qDiv.className = 'question';
+  qDiv.innerHTML = `<div><strong>Question ${current+1} / ${quizData.length}:</strong></div><div style='margin-top:6px'>${item.q.replace(/\n/g,'<br/>')}</div>`;
+  area.appendChild(qDiv);
+  const opts = document.createElement('div');
+  opts.className = 'options';
+  item.options.forEach((opt,i)=>{
+    const id = 'opt_'+idx+'_'+i;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'option';
+    wrapper.innerHTML = `<label><input type="checkbox" id="${id}" data-idx="${idx}" value="${i}"> ${opt}</label>`;
+    opts.appendChild(wrapper);
+  });
+  area.appendChild(opts);
+  if(selections[idx]){
+    selections[idx].forEach(v=>{
+      const el = document.querySelector('#opt_'+idx+'_'+v);
+      if(el) el.checked = true;
+    });
+  }
+  const small = document.createElement('div');
+  small.className='small';
+  small.innerHTML = 'Select one or more choices (1–3 answers possible). / Pilih satu atau lebih jawaban (1–3 jawaban mungkin).';
+  area.appendChild(small);
+  document.getElementById('prevBtn').disabled = current===0;
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function captureSelection(){
+  const idx = order[current];
+  const checked = [...document.querySelectorAll('#quizArea input[type=checkbox]:checked')].map(x=>parseInt(x.value));
+  selections[idx] = checked;
+}
+
+document.getElementById('nextBtn').addEventListener('click',()=>{
+  captureSelection();
+  if(current < quizData.length-1){
+    current++;
+    renderQuestion();
+  } else {
+    captureSelection();
+    document.getElementById('nextBtn').classList.add('hidden');
+    document.getElementById('submitBtn').classList.remove('hidden');
+    alert('You have reached the end. Click Submit to see your score. / Anda telah sampai di akhir. Klik Submit untuk melihat skor Anda.');
+  }
+});
+
+document.getElementById('prevBtn').addEventListener('click',()=>{
+  captureSelection();
+  if(current>0){ current--; renderQuestion(); }
+});
+
+document.getElementById('restartBtn').addEventListener('click',()=>{ location.reload(); });
+
+document.getElementById('submitBtn').addEventListener('click',()=>{
+  captureSelection();
+  let score = 0;
+  const details = [];
+  for(let i=0;i<quizData.length;i++){
+    const item = quizData[i];
+    const user = selections[i] || [];
+    const correct = item.correct;
+    const correctSorted = [...correct].sort((a,b)=>a-b);
+    const userSorted = [...user].sort((a,b)=>a-b);
+    const isCorrect = correctSorted.length===userSorted.length && correctSorted.every(v=>userSorted.includes(v));
+    if(isCorrect) score++;
+    details.push({q:item.q, options:item.options, correct:correct, user:user, isCorrect:isCorrect});
+  }
+  const resDiv = document.getElementById('result');
+  resDiv.style.display='block';
+  resDiv.innerHTML = `<h2>Your Score: ${score} / ${quizData.length}</h2>`;
+  resDiv.innerHTML += '<div class="small">Green = correct answer set chosen exactly. Red = not exactly correct.</div>';
+  details.forEach((d,idx)=>{
+    const qn = document.createElement('div');
+    qn.style.marginTop='12px';
+    const qNum = idx+1;
+    let status = d.isCorrect ? '<span class="correct">Correct</span>' : '<span class="wrong">Incorrect</span>';
+    qn.innerHTML = `<div><strong>Q${qNum}:</strong> ${d.q} — ${status}</div>`;
+    const ul = document.createElement('ul');
+    d.options.forEach((opt,i)=>{
+      const li = document.createElement('li');
+      const isCorrect = d.correct.includes(i);
+      const picked = d.user.includes(i);
+      let label = opt;
+      if(isCorrect && picked){
+        li.innerHTML = `✅ <strong>${label}</strong> — (Correct & Selected)`;
+        li.style.color='green';
+      } else if(isCorrect && !picked){
+        li.innerHTML = `🟢 ${label} — (Correct)`;
+        li.style.color='green';
+      } else if(!isCorrect && picked){
+        li.innerHTML = `❌ ${label} — (Selected but Incorrect)`;
+        li.style.color='red';
+      } else {
+        li.innerHTML = `▫️ ${label}`;
+      }
+      ul.appendChild(li);
+    });
+    qn.appendChild(ul);
+    resDiv.appendChild(qn);
+  });
+  document.getElementById('prevBtn').classList.add('hidden');
+  document.getElementById('nextBtn').classList.add('hidden');
+  document.getElementById('submitBtn').classList.add('hidden');
+  document.getElementById('restartBtn').classList.remove('hidden');
+});
+
+// initial render
+renderQuestion();
+</script>
+</body>
+</html>
